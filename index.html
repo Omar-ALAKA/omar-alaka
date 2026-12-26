@@ -1,980 +1,116 @@
-<!DOCTYPE html>
-<html lang="fr" class="scroll-smooth">
+<!doctype html>
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Omar ALAKA | Administrateur Systèmes & Réseaux</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        mono: ['JetBrains Mono', 'monospace'],
-                        display: ['Space Grotesk', 'sans-serif'],
-                    },
-                    colors: {
-                        cyber: {
-                            dark: '#0a0e27',
-                            panel: '#151b3d',
-                            cyan: '#00d4ff',
-                            purple: '#bd34fe',
-                            green: '#00ff88',
-                            red: '#ff4757',
-                            orange: '#ffa502'
-                        }
-                    },
-                    animation: {
-                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                        'float': 'float 6s ease-in-out infinite',
-                        'glow': 'glow 2s ease-in-out infinite alternate',
-                    },
-                    keyframes: {
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0)' },
-                            '50%': { transform: 'translateY(-20px)' },
-                        },
-                        glow: {
-                            'from': { boxShadow: '0 0 10px #00d4ff, 0 0 20px #00d4ff' },
-                            'to': { boxShadow: '0 0 20px #00d4ff, 0 0 40px #00d4ff' }
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        body {
-            background-color: #0a0e27;
-            color: #e2e8f0;
-            font-family: 'Space Grotesk', sans-serif;
-            overflow-x: hidden;
-        }
-        
-        .font-mono { font-family: 'JetBrains Mono', monospace; }
-        
-        ::-webkit-scrollbar { width: 10px; }
-        ::-webkit-scrollbar-track { background: #0a0e27; }
-        ::-webkit-scrollbar-thumb { background: #00d4ff; border-radius: 5px; }
-        ::-webkit-scrollbar-thumb:hover { background: #bd34fe; }
-
-        .glass {
-            background: rgba(21, 27, 61, 0.7);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .glass-strong {
-            background: rgba(21, 27, 61, 0.9);
-            backdrop-filter: blur(30px);
-            border: 1px solid rgba(0, 212, 255, 0.2);
-        }
-
-        .neon-text {
-            text-shadow: 0 0 10px rgba(0, 212, 255, 0.5),
-                         0 0 20px rgba(0, 212, 255, 0.3),
-                         0 0 30px rgba(0, 212, 255, 0.2);
-        }
-        
-        .neon-border {
-            box-shadow: 0 0 10px rgba(0, 212, 255, 0.3),
-                        inset 0 0 10px rgba(0, 212, 255, 0.1);
-        }
-
-        .bg-grid {
-            background-image: 
-                linear-gradient(rgba(0, 212, 255, 0.05) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 212, 255, 0.05) 1px, transparent 1px);
-            background-size: 50px 50px;
-        }
-
-        .tilt-card {
-            transform-style: preserve-3d;
-            transition: transform 0.3s ease;
-        }
-        
-        .typing-cursor::after {
-            content: '|';
-            animation: blink 1s infinite;
-            color: #00d4ff;
-        }
-        
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
-        }
-
-        .gradient-border {
-            position: relative;
-            background: #151b3d;
-            border-radius: 16px;
-        }
-        
-        .gradient-border::before {
-            content: '';
-            position: absolute;
-            inset: -2px;
-            border-radius: 18px;
-            background: linear-gradient(45deg, #00d4ff, #bd34fe, #00ff88, #00d4ff);
-            background-size: 400%;
-            z-index: -1;
-            animation: borderRotate 4s linear infinite;
-        }
-        
-        @keyframes borderRotate {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        .skill-bar {
-            width: 0;
-            transition: width 1.5s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .hover-glow:hover {
-            box-shadow: 0 0 30px rgba(0, 212, 255, 0.4);
-            transform: translateY(-5px);
-        }
-
-        #particles {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            pointer-events: none;
-        }
-
-        .clip-path-slant {
-            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omar Alaka, cybersécurité et agents IA</title>
+<meta name="description" content="Omar Alaka, à Lomé. Cybersécurité et agents IA : orchestration, évaluation, garde-fous.">
+<meta property="og:title" content="Omar Alaka, cybersécurité et agents IA">
+<meta property="og:description" content="Orchestration, évaluation et garde-fous d’agents IA, depuis Lomé.">
+<meta property="og:type" content="profile">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%234036e8'/%3E%3Ccircle cx='11' cy='6' r='2' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;600;700&family=Funnel+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css?v=73f4485e">
 </head>
-<body class="bg-grid">
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="arrow-right" viewBox="0 0 24 24"><g fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.17 6a30.2 30.2 0 0 1 5.62 5.406c.14.174.21.384.21.594m-5.83 6a30.2 30.2 0 0 0 5.62-5.406A.95.95 0 0 0 21 12m0 0H3" fill="none"/></g></symbol><symbol id="bot" viewBox="0 0 24 24"><g fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2v5m0 0h-2c-1.861 0-2.792 0-3.545.245a5 5 0 0 0-3.21 3.21C3 11.208 3 12.139 3 14s0 2.792.245 3.545a5 5 0 0 0 3.21 3.21C7.208 21 8.139 21 10 21h4c1.861 0 2.792 0 3.545-.245a5 5 0 0 0 3.21-3.21C21 16.792 21 15.861 21 14s0-2.792-.245-3.545a5 5 0 0 0-3.21-3.21C16.792 7 15.861 7 14 7zm-3 7a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm6 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z" fill="none"/></g></symbol><symbol id="check-tick-single" viewBox="0 0 24 24"><g fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m5.5 12.5 4.517 5.225.4-.701a28.6 28.6 0 0 1 8.7-9.42L20 7" fill="none"/></g></symbol><symbol id="code" viewBox="0 0 24 24"><g fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 18a28.2 28.2 0 0 0 4.848-5.49.93.93 0 0 0 0-1.02A28.2 28.2 0 0 0 17 6M7.004 18a28.2 28.2 0 0 1-4.848-5.49.93.93 0 0 1 0-1.02A28.2 28.2 0 0 1 7.004 6m7-1.999-4 16" fill="none"/></g></symbol><symbol id="database" viewBox="0 0 24 24"><g fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 5.7V12m0-6.3c0 1.491-3.582 2.7-8 2.7S4 7.191 4 5.7m16 0C20 4.209 16.418 3 12 3S4 4.209 4 5.7M20 12v6.131C20 19.716 16.418 21 12 21s-8-1.284-8-2.869V12m16 0c0 1.491-3.582 2.7-8 2.7S4 13.491 4 12m0 0V5.7M16 11h.01M16 17h.01" fill="none"/></g></symbol><symbol id="envelope-arrow-right" viewBox="0 0 24 24"><g fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.59 22.573a13 13 0 0 0 2.275-2.191.6.6 0 0 0 .135-.38m-2.41-2.572c.846.634 1.61 1.37 2.275 2.191.09.111.135.246.135.38m0 0h-6M12 20h-2c-2.8 0-4.2 0-5.27-.545a5 5 0 0 1-2.185-2.185C2 16.2 2 14.8 2 12c0-1.994 0-3.278.197-4.238m19.606 0-5.508 3.505c-1.557.99-2.335 1.486-3.171 1.678a5 5 0 0 1-2.248 0c-.836-.192-1.614-.688-3.171-1.678L2.197 7.762m19.606 0C22 8.722 22 10.006 22 12c0 .862 0 1.591-.016 2.219m-.18-6.457a4 4 0 0 0-.349-1.032 5 5 0 0 0-2.185-2.185C18.2 4 16.8 4 14 4h-4c-2.8 0-4.2 0-5.27.545A5 5 0 0 0 2.545 6.73a4 4 0 0 0-.348 1.032" fill="none"/></g></symbol><symbol id="git-branch" viewBox="0 0 24 24"><g fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 15.5V3m0 12.5a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm9-10a3 3 0 1 0 6 0 3 3 0 0 0-6 0Zm0 0a9 9 0 0 0-9 9" fill="none"/></g></symbol><symbol id="github" viewBox="0 0 24 24"><g fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 15a3.72 3.72 0 0 0-1 2.58V21m5-6a3.72 3.72 0 0 1 1 2.58V21m-6-1.95a5.7 5.7 0 0 1-2.82.36c-1.52-.52-1.12-1.9-1.9-2.47A2.37 2.37 0 0 0 3 16.5m16-6.75c0 3-1.95 5.25-7 5.25s-7-2.25-7-5.25a6.3 6.3 0 0 1 .68-3c-.34-1.47-.21-3.28.52-3.64s2.27.3 3.54 1.15a13 13 0 0 1 2.26-.2 13 13 0 0 1 2.26.18c1.27-.85 2.88-1.48 3.54-1.15s.86 2.17.52 3.64A6.3 6.3 0 0 1 19 9.75Z" fill="none"/></g></symbol><symbol id="globe-network" viewBox="0 0 24 24"><g fill="none"><path stroke="currentColor" stroke-linejoin="round" stroke-width="2" d="M10.087 3.052a9 9 0 0 0-1.375.408m1.375-.408a14.46 14.46 0 0 1 2.404 7.467m-2.404-7.467a9.2 9.2 0 0 1 1.951-.2m-3.326.608a9.18 9.18 0 0 0-5.044 4.753M8.712 3.46a10.6 10.6 0 0 1-.192 6.92m3.518-7.528A9.14 9.14 0 0 1 19.63 6.95m-7.592-4.1a17.5 17.5 0 0 1 3.775 6.746M19.63 6.95a12.2 12.2 0 0 1-3.817 2.646M19.63 6.95a9.2 9.2 0 0 1 1.516 5.303m0 0a9.15 9.15 0 0 1-5.632 8.198m5.632-8.198a17.7 17.7 0 0 1-4.619 2.408m-1.013 5.79a17.5 17.5 0 0 0 1.013-5.79m-1.013 5.79a9.22 9.22 0 0 1-6.585.172m0 0a9.18 9.18 0 0 1-5.215-4.735m5.215 4.735a14.5 14.5 0 0 0 2.855-5.023m-8.07.288a9 9 0 0 1-.669-1.995m.67 1.995A10.6 10.6 0 0 0 5.33 14.8m-2.286-.906q1.105.53 2.286.906m-2.286-.906a9.2 9.2 0 0 1 .623-5.68m0 0A12.1 12.1 0 0 0 8.52 10.38m3.97.14a12 12 0 0 0 3.323-.923m-3.322.922a12.3 12.3 0 0 1-3.971-.139m3.97.14a14.6 14.6 0 0 1-.706 5.081m4.03-6.004c.473 1.605.723 3.31.713 5.065M8.52 10.38a10.56 10.56 0 0 1-3.19 4.42m6.454.801a17.7 17.7 0 0 0 4.743-.939m-4.743.94A17.9 17.9 0 0 1 5.33 14.8" fill="none"/></g></symbol><symbol id="layer-three" viewBox="0 0 24 24"><g fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12c-.12.254-.49.441-1.233.816l-6.325 3.196c-.529.267-.793.4-1.07.453a2 2 0 0 1-.743 0c-.278-.052-.542-.186-1.07-.453l-6.326-3.196C3.49 12.441 3.119 12.254 3 12m18 4.5c-.12.254-.49.441-1.233.816l-6.325 3.196c-.529.267-.793.4-1.07.453a2 2 0 0 1-.743 0c-.278-.052-.542-.186-1.07-.453l-6.326-3.196C3.49 16.941 3.119 16.754 3 16.5m10.43-4.953 6.27-2.966c.737-.348 1.105-.522 1.223-.757a.72.72 0 0 0 0-.648c-.118-.235-.486-.41-1.222-.757l-6.272-2.966c-.524-.248-.786-.372-1.06-.42a2.1 2.1 0 0 0-.737 0c-.275.048-.537.172-1.061.42L4.299 6.419c-.736.348-1.104.522-1.222.757a.72.72 0 0 0 0 .648c.118.235.486.41 1.222.757l6.272 2.966c.524.248.786.372 1.06.42.244.044.494.044.737 0 .275-.048.537-.172 1.061-.42Z" fill="none"/></g></symbol><symbol id="list-check" viewBox="0 0 24 24"><g fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 12h6m-6 6h6M4 6h16m-6.5 8.978 2.341 2.339a15 15 0 0 1 4.558-4.936" fill="none"/></g></symbol><symbol id="multiple-cross-cancel-default" viewBox="0 0 24 24"><g fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 18 6-6m0 0 6-6m-6 6L6 6m6 6 6 6" fill="none"/></g></symbol><symbol id="package-01" viewBox="0 0 24 24"><g fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 12v9.5m0-9.5L3.34 7.388M12 12l4.33-2.306M12 21.5q.326 0 .648-.065c.483-.099.938-.35 1.846-.853l4.012-2.22c.909-.503 1.363-.755 1.693-1.106.293-.312.513-.678.648-1.077.153-.45.153-.953.153-1.959V9.78c0-1.006 0-1.509-.153-1.96a3 3 0 0 0-.187-.432M12 21.5a3.3 3.3 0 0 1-.648-.065c-.483-.099-.937-.35-1.846-.853l-4.012-2.22c-.908-.503-1.363-.755-1.693-1.106a3 3 0 0 1-.648-1.077C3 15.73 3 15.226 3 14.22V9.78c0-1.006 0-1.509.153-1.96q.075-.223.187-.432m17.32 0a3 3 0 0 0-.46-.643c-.331-.352-.785-.604-1.694-1.107l-4.012-2.22c-.909-.503-1.363-.754-1.846-.853a3.25 3.25 0 0 0-1.296 0c-.483.099-.937.35-1.846.853L7.5 4.528m13.16 2.86-4.33 2.306M3.34 7.388q.186-.35.46-.643c.331-.352.786-.604 1.694-1.107L7.5 4.528m0 0 8.83 5.166" fill="none"/></g></symbol><symbol id="play-big" viewBox="0 0 24 24"><g fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 11.723c0-3.818 0-5.728.798-6.793a4 4 0 0 1 2.917-1.593c1.328-.095 2.934.938 6.146 3.002l.431.278c2.787 1.791 4.18 2.687 4.662 3.826a4 4 0 0 1 0 3.114c-.481 1.14-1.875 2.035-4.662 3.827l-.431.277c-3.212 2.065-4.818 3.097-6.146 3.002a4 4 0 0 1-2.917-1.592C5 18.005 5 16.096 5 12.278z" fill="none"/></g></symbol><symbol id="plugin-addon-puzzle" viewBox="0 0 24 24"><g fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12.816 5.444a2.5 2.5 0 1 0-4.631 0c.091.224.137.336.125.396a.18.18 0 0 1-.085.126C8.175 6 8.069 6 7.859 6H7.8c-1.68 0-2.52 0-3.162.327a3 3 0 0 0-1.311 1.311C3 8.28 3 9.12 3 10.8v.7a2.5 2.5 0 1 1 0 4v.7c0 1.68 0 2.52.327 3.162a3 3 0 0 0 1.311 1.311C5.28 21 6.12 21 7.8 21h5.4c1.68 0 2.52 0 3.162-.327a3 3 0 0 0 1.311-1.311C18 18.72 18 17.88 18 16.2v-.56c0-.21 0-.314.034-.365a.18.18 0 0 1 .126-.085c.06-.012.172.034.396.126a2.5 2.5 0 1 0-.391-4.43c-.07.044-.165-.004-.165-.086 0-1.68 0-2.52-.327-3.162a3 3 0 0 0-1.311-1.311C15.72 6 14.88 6 13.2 6h-.06c-.21 0-.314 0-.365-.034a.18.18 0 0 1-.085-.126c-.012-.06.034-.172.126-.396Z" fill="none"/></g></symbol><symbol id="priority-blocker" viewBox="0 0 24 24"><g fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m8.5 15.5 7-7M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" fill="none"/></g></symbol><symbol id="refresh" viewBox="0 0 24 24"><g fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.5 2.474A15 15 0 0 1 18.548 6.2a.48.48 0 0 1-.297.515l-.181.07M6.5 21.527A15 15 0 0 1 5.45 17.8a.48.48 0 0 1 .297-.515l.182-.07M14.5 7.67a15 15 0 0 0 3.57-.884m0 0a8 8 0 0 0-13.912 6.797m15.75-2.79A8 8 0 0 1 5.93 17.215m3.57-.885a15 15 0 0 0-3.57.884" fill="none"/></g></symbol><symbol id="server" viewBox="0 0 24 24"><g fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12h10M7 12c-.464 0-.697 0-.892.022a3.5 3.5 0 0 0-3.086 3.086C3 15.303 3 15.536 3 16s0 .697.022.892a3.5 3.5 0 0 0 3.086 3.086C6.303 20 6.536 20 7 20h10c.464 0 .697 0 .892-.022a3.5 3.5 0 0 0 3.086-3.086C21 16.697 21 16.464 21 16s0-.697-.022-.892a3.5 3.5 0 0 0-3.086-3.086C17.697 12 17.464 12 17 12M7 12c-.464 0-.697 0-.892-.022a3.5 3.5 0 0 1-3.086-3.086C3 8.697 3 8.464 3 8s0-.697.022-.892a3.5 3.5 0 0 1 3.086-3.086C6.303 4 6.536 4 7 4h10c.464 0 .697 0 .892.022a3.5 3.5 0 0 1 3.086 3.086C21 7.303 21 7.536 21 8s0 .697-.022.892a3.5 3.5 0 0 1-3.086 3.086C17.697 12 17.464 12 17 12m-4-4h.01M17 8h.01M13 16h.01M17 16h.01" fill="none"/></g></symbol><symbol id="shield" viewBox="0 0 24 24"><g fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m5.496 4.314 5.388-1.946a3 3 0 0 1 2.038 0l5.465 1.974a3 3 0 0 1 1.972 2.591l.227 2.95A11 11 0 0 1 14.858 20.4l-1.49.806a3 3 0 0 1-2.914-.032l-1.52-.867A11 11 0 0 1 3.39 10.33l.127-3.31a3 3 0 0 1 1.98-2.705Z" fill="none"/></g></symbol><symbol id="shield-bug" viewBox="0 0 24 24"><g fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.257 9.018a1.333 1.333 0 1 0-2.515 0m2.515 0h.858q.317.315.544.712m-1.402-.712h-2.514m0 0h-.858q-.317.315-.544.712M16 7.557v.812c0 .636-.449 1.183-1.072 1.307l-.27.054M8 7.557v.812c0 .636.449 1.183 1.072 1.307l.27.054m7.102 5.51v-1.13c0-.635-.448-1.182-1.071-1.307l-.486-.097M7.556 15.24v-1.13c0-.635.448-1.182 1.071-1.307l.486-.097m5.774 0c.145-.384.224-.804.224-1.244 0-.634-.165-1.227-.452-1.732m.228 2.976c-.46 1.225-1.58 2.09-2.887 2.09-1.308 0-2.427-.865-2.887-2.09m0 0a3.5 3.5 0 0 1-.224-1.244c0-.634.165-1.227.452-1.732m1.542-7.362L5.496 4.313a3 3 0 0 0-1.98 2.707l-.126 3.308a11 11 0 0 0 5.543 9.979l1.52.867a3 3 0 0 0 2.915.032l1.489-.807a11 11 0 0 0 5.729-10.516l-.227-2.95a3 3 0 0 0-1.973-2.592l-5.465-1.973a3 3 0 0 0-2.038 0Z" fill="none"/></g></symbol><symbol id="shield-check" viewBox="0 0 24 24"><g fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9.133 12.02 2.007 2.004a13.06 13.06 0 0 1 3.993-4.29m-4.25-7.366L5.497 4.314a3 3 0 0 0-1.98 2.706l-.127 3.309a11 11 0 0 0 5.543 9.978l1.521.867a3 3 0 0 0 2.915.032l1.489-.806a11 11 0 0 0 5.728-10.516l-.227-2.95a3 3 0 0 0-1.972-2.592l-5.465-1.974a3 3 0 0 0-2.038 0Z" fill="none"/></g></symbol><symbol id="target-center" viewBox="0 0 24 24"><g fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 21.15A9.15 9.15 0 0 0 21.15 12M12 21.15c-4.958 0-9.15-4.166-9.15-9.15M12 21.15V17m-9.15-5A9.15 9.15 0 0 1 12 2.85M2.85 12H7m14.15 0A9.15 9.15 0 0 0 12 2.85M21.15 12H17m-5-9.15V7m0 10a5 5 0 0 0 5-5m-5 5c-2.71 0-5-2.276-5-5m5 5V7m-5 5a5 5 0 0 1 5-5m-5 5h10m0 0a5 5 0 0 0-5-5" fill="none"/></g></symbol><symbol id="terminal-console-square" viewBox="0 0 24 24"><g fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m7 12 2-2-2-2m5 4h3M3 11c0-2.8 0-4.2.545-5.27A5 5 0 0 1 5.73 3.545C6.8 3 8.2 3 11 3h2c2.8 0 4.2 0 5.27.545a5 5 0 0 1 2.185 2.185C21 6.8 21 8.2 21 11v2c0 2.8 0 4.2-.545 5.27a5 5 0 0 1-2.185 2.185C17.2 21 15.8 21 13 21h-2c-2.8 0-4.2 0-5.27-.545a5 5 0 0 1-2.185-2.185C3 17.2 3 15.8 3 13z" fill="none"/></g></symbol></svg>
+<a class="skip" href="#main">Aller au contenu</a>
+<canvas id="scene" aria-hidden="true"></canvas>
+<header class="nav"><div class="wrap nav__in">
+  <a class="nav__name" href="#main">Omar Alaka</a>
+  <nav aria-label="Sections"><a href="#projets">Projets</a><a href="#jeu">Le jeu</a><a href="#savoir">Savoir-faire</a><a href="#parcours">Parcours</a></nav>
+  <button class="nav__c" data-cons type="button"><svg class="ic" aria-hidden="true"><use href="#terminal-console-square"/></svg> Console <kbd>/</kbd></button>
+</div></header>
 
-    <canvas id="particles"></canvas>
+<main id="main">
+<section class="chap chap--hero" data-f="noyau"><div><div class="wrap"><div class="txt">
+  <h1>Je mets l’IA à l’épreuve.</h1>
+  <p>Cybersécurité et agents IA, depuis Lomé.</p>
+  <div class="acts"><a class="btn" href="#jeu"><svg class="ic" aria-hidden="true"><use href="#play-big"/></svg> Jouer au relecteur</a><button class="btn btn--q" type="button" data-att><svg class="ic" aria-hidden="true"><use href="#target-center"/></svg> Attaquer le noyau</button></div>
+</div></div></div></section>
 
-    <!-- Navigation -->
-    <nav class="fixed w-full z-50 transition-all duration-300" id="navbar">
-        <div class="glass-strong border-b border-cyber-cyan/20">
-            <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-                <a href="#" class="text-2xl font-bold font-mono text-cyber-cyan neon-text">
-                    <i class="fas fa-terminal mr-2"></i>OMAR<span class="text-white">.SYS</span>
-                </a>
-                <div class="hidden md:flex space-x-8 font-mono text-sm">
-                    <a href="#about" class="hover:text-cyber-cyan transition-colors relative group">
-                        [À_PROPOS]
-                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-cyber-cyan transition-all group-hover:w-full"></span>
-                    </a>
-                    <a href="#skills" class="hover:text-cyber-cyan transition-colors relative group">
-                        [COMPÉTENCES]
-                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-cyber-cyan transition-all group-hover:w-full"></span>
-                    </a>
-                    <a href="#projects" class="hover:text-cyber-cyan transition-colors relative group">
-                        [PROJETS]
-                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-cyber-cyan transition-all group-hover:w-full"></span>
-                    </a>
-                    <a href="#experience" class="hover:text-cyber-cyan transition-colors relative group">
-                        [EXPÉRIENCE]
-                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-cyber-cyan transition-all group-hover:w-full"></span>
-                    </a>
-                    <a href="#contact" class="hover:text-cyber-cyan transition-colors relative group">
-                        [CONTACT]
-                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-cyber-cyan transition-all group-hover:w-full"></span>
-                    </a>
-                </div>
-                <button class="md:hidden text-cyber-cyan text-2xl">
-                    <i class="fas fa-bars"></i>
-                </button>
-            </div>
-        </div>
-    </nav>
+<section class="chap chap--d" data-f="equipe"><div><div class="wrap"><div class="txt">
+  <h2>Trois agents, et aucun ne se relit lui-même</h2>
+  <p>Le premier cadre le travail, le deuxième l’exécute. Le troisième arrive neuf et peut tout refuser.</p>
+</div></div></div></section>
 
-    <!-- Hero Section -->
-    <section class="min-h-screen flex items-center justify-center relative overflow-hidden pt-20">
-        <div class="absolute inset-0 bg-gradient-to-b from-cyber-cyan/10 to-transparent pointer-events-none"></div>
-        
-        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center relative z-10">
-            <div class="space-y-6 hero-content">
-                <div class="inline-block px-4 py-2 rounded-full border border-cyber-cyan/30 bg-cyber-cyan/10 text-cyber-cyan font-mono text-sm glass">
-                    <i class="fas fa-circle text-xs animate-pulse mr-2 text-cyber-green"></i>
-                    Lomé, Togo
-                </div>
-                
-                <h1 class="text-4xl md:text-6xl font-bold leading-tight">
-                    <span class="block text-white">Administrateur</span>
-                    <span class="block text-transparent bg-clip-text bg-gradient-to-r from-cyber-cyan to-cyber-purple neon-text mt-2">
-                        Systèmes & Réseaux
-                    </span>
-                    <span class="block text-2xl md:text-3xl text-gray-400 mt-4 font-mono typing-cursor" id="typing-text"></span>
-                </h1>
-                
-                <p class="text-lg text-gray-400 max-w-lg leading-relaxed">
-                    Infrastructure hybride • Virtualisation Proxmox/VMware • Cybersécurité Fortinet • 
-                    Cloud Privé • VoIP • CCNA
-                </p>
-                
-                <div class="flex flex-wrap gap-3 pt-2">
-                    <span class="px-3 py-1 border border-cyber-cyan/30 text-cyber-cyan rounded text-xs font-mono">Proxmox VE</span>
-                    <span class="px-3 py-1 border border-cyber-purple/30 text-cyber-purple rounded text-xs font-mono">Fortinet</span>
-                    <span class="px-3 py-1 border border-cyber-green/30 text-cyber-green rounded text-xs font-mono">CCNA</span>
-                    <span class="px-3 py-1 border border-cyber-orange/30 text-cyber-orange rounded text-xs font-mono">Docker</span>
-                </div>
+<section class="chap" id="projets" data-f="onze"><div><div class="wrap"><div class="txt">
+  <div class="num" data-n="12" aria-hidden="true">12</div>
+  <h2><span class="vh">12 : </span>Des erreurs que je garde exprès</h2>
+  <p>Des erreurs déjà commises par des agents deviennent des cas de test, prêts à être rejoués quand une consigne change.</p>
+  <p class="m">Banc d’erreurs. Claude Code, JavaScript, Python.</p>
+</div></div></div></section>
 
-                <div class="flex flex-wrap gap-4 pt-4">
-                    <a href="#projects" class="group relative px-8 py-4 bg-cyber-cyan text-cyber-dark font-bold rounded-lg overflow-hidden transition-all hover:scale-105 neon-border">
-                        <span class="relative z-10">
-                            <i class="fas fa-server mr-2"></i>Voir Infrastructure
-                        </span>
-                        <div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform"></div>
-                    </a>
-                    <a href="mailto:omaralaka@yahoo.com" class="px-8 py-4 border border-cyber-cyan text-cyber-cyan rounded-lg font-bold hover:bg-cyber-cyan/10 transition-all font-mono">
-                        <i class="fas fa-envelope mr-2"></i>Contact
-                    </a>
-                </div>
+<section class="chap chap--d" data-f="bouclier"><div><div class="wrap"><div class="txt">
+  <div class="num" data-n="225" aria-hidden="true">225</div>
+  <h2><span class="vh">225 : </span>Autant de tests avant de bannir une adresse</h2>
+  <p>Un outil conçu pour repérer une attaque sur mon serveur et bannir son auteur. Aucune IA ne prend la décision.</p>
+  <p class="m">Auto-défense, prototype. Python, nftables.</p>
+</div></div></div></section>
 
-                <div class="flex gap-6 pt-6 text-2xl text-gray-500">
-                    <a href="#" class="hover:text-cyber-cyan transition-all hover:scale-110"><i class="fab fa-linkedin"></i></a>
-                    <a href="#" class="hover:text-cyber-cyan transition-all hover:scale-110"><i class="fas fa-globe"></i></a>
-                </div>
-            </div>
+<section class="chap" data-f="actions"><div><div class="wrap"><div class="txt">
+  <div class="num" data-n="48" aria-hidden="true">48</div>
+  <h2><span class="vh">48 : </span>Toutes les actions de la bourse régionale</h2>
+  <p>Paraphe analyse la BRVM. Une IA lit les documents scannés, et les chiffres sont reliés à leur source.</p>
+  <p class="m">En développement. PostgreSQL, React, Docker.</p>
+</div></div></div></section>
 
-            <div class="relative animate-float hidden md:block">
-                <div class="relative w-96 h-96 mx-auto">
-                    <div class="absolute inset-0 bg-gradient-to-r from-cyber-cyan to-cyber-purple rounded-full blur-3xl opacity-30 animate-pulse-slow"></div>
-                    <div class="relative w-full h-full rounded-2xl glass neon-border flex items-center justify-center overflow-hidden">
-                        <div class="text-center space-y-4 p-8">
-                            <i class="fas fa-network-wired text-6xl text-cyber-cyan mb-4"></i>
-                            <div class="font-mono text-sm text-cyber-cyan text-left space-y-2">
-                                <div><span class="text-cyber-purple">root@homelab</span>:<span class="text-cyber-cyan">~</span># ./status.sh</div>
-                                <div class="text-cyber-green">> Proxmox VE: <span class="text-white">Online</span></div>
-                                <div class="text-cyber-green">> Fortinet: <span class="text-white">Active</span></div>
-                                <div class="text-cyber-green">> Wazuh SIEM: <span class="text-white">Monitoring</span></div>
-                                <div class="text-gray-400">Uptime: 99.9% | 12 mois+</div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="absolute -top-4 -right-4 glass px-4 py-2 rounded-lg border border-cyber-green/50 text-cyber-green font-mono text-xs animate-bounce">
-                        <i class="fas fa-shield-alt mr-2"></i>SECURED
-                    </div>
-                    <div class="absolute -bottom-4 -left-4 glass px-4 py-2 rounded-lg border border-cyber-cyan/50 text-cyber-cyan font-mono text-xs animate-pulse">
-                        <i class="fas fa-check-circle mr-2"></i>CCNA Certified
-                    </div>
-                </div>
-            </div>
-        </div>
+<section class="chap chap--d" data-f="audit"><div><div class="wrap"><div class="txt">
+  <div class="num" data-n="1/10" aria-hidden="true">1/10</div>
+  <h2><span class="vh">Une fois sur dix : </span>C’est ce que ratait l’IA que j’ai retirée</h2>
+  <p>Un agent faisait l’audit de mon serveur. Un script l’a remplacé, en moins de deux minutes.</p>
+  <p class="m">Bash, Proxmox VE.</p>
+</div></div></div></section>
 
-        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce text-cyber-cyan">
-            <i class="fas fa-chevron-down text-2xl"></i>
-        </div>
-    </section>
+<section class="plein-s jeu" id="jeu"><div class="wrap">
+  <div class="intro"><h2>À toi de relire l’agent</h2><p>Il annonce, tu regardes la preuve. Cinq travaux, et deux seulement tiennent debout.</p><ol class="score" data-score aria-label="Avancement"></ol></div>
+  <div class="fiche" data-fiche><p>Le jeu a besoin de JavaScript. Son principe : ne jamais croire un agent sur parole, ouvrir la preuve.</p></div>
+</div></section>
 
-    <!-- Stats Bar -->
-    <section class="py-12 border-y border-cyber-cyan/20 glass">
-        <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            <div class="stat-item">
-                <div class="text-3xl font-bold text-cyber-cyan font-mono counter" data-target="4">0</div>
-                <div class="text-gray-400 text-sm mt-2">Certifications</div>
-            </div>
-            <div class="stat-item">
-                <div class="text-3xl font-bold text-cyber-purple font-mono counter" data-target="15">0</div>
-                <div class="text-gray-400 text-sm mt-2">Services Actifs</div>
-            </div>
-            <div class="stat-item">
-                <div class="text-3xl font-bold text-cyber-green font-mono">1+</div>
-                <div class="text-gray-400 text-sm mt-2">Année Exp. Pro</div>
-            </div>
-            <div class="stat-item">
-                <div class="text-3xl font-bold text-cyber-orange font-mono">24/7</div>
-                <div class="text-gray-400 text-sm mt-2">Monitoring</div>
-            </div>
-        </div>
-    </section>
+<section class="plein-s" id="savoir"><div class="wrap">
+  <div class="sav__h"><h2>Un mot, une preuve</h2><p>Choisis une compétence, tu vois ce que j’en ai fait.</p></div>
+  <div class="sav__g"><div>
+    <div class="grp"><h3>Intelligence artificielle</h3><ul>
+      <li data-i="list-check"><b>Évaluation d’IA</b><p>Douze erreurs passées sont devenues des cas de test, à rejouer sur des agents neufs quand une consigne change.</p></li>
+      <li data-i="bot"><b>Agents IA</b><p>Des chaînes programmées répartissent un chantier : un agent cadre, un autre exécute, un troisième relit sans avoir vu le travail se faire.</p></li>
+      <li data-i="git-branch"><b>Orchestration</b><p>Quatre chaînes de travail : code, analyse, décision, document. Chacune a ses étapes, ses limites et son critère d’arrêt.</p></li>
+      <li data-i="layer-three"><b>Context engineering</b><p>Une mémoire de projet, des méthodes écrites et un catalogue qui n’ouvre que ce que l’étape demande. L’agent ne lit que l’utile.</p></li>
+      <li data-i="shield-check"><b>Garde-fous</b><p>Des tests verrouillés par une empreinte : si l’agent les modifie pour réussir, le contrôle le voit.</p></li>
+      <li data-i="terminal-console-square"><b>Claude Code</b><p>Mon outil de travail pour le code, l’analyse et la relecture, avec des agents spécialisés que j’ai configurés.</p></li>
+      <li data-i="plugin-addon-puzzle"><b>MCP</b><p>Une ébauche de serveur MCP, deux outils pour l’instant, pour qu’un agent interroge ma plateforme de données boursières.</p></li>
+    </ul></div>
+    <div class="grp"><h3>Sécurité et réseaux</h3><ul>
+      <li data-i="shield"><b>Fortinet</b><p>Certification Fortinet Certified Associate.</p></li>
+      <li data-i="globe-network"><b>Cisco CCNA</b><p>Certification Cisco CCNA.</p></li>
+      <li data-i="shield-bug"><b>Kaspersky EDR</b><p>Certification Kaspersky EDR Specialist.</p></li>
+      <li data-i="priority-blocker"><b>nftables</b><p>Une table à part : l’outil peut bloquer une adresse sans toucher au pare-feu en place.</p></li>
+    </ul></div>
+    <div class="grp"><h3>Outils</h3><ul>
+      <li data-i="code"><b>Python</b><p>L’outil d’auto-défense est écrit en Python, sans dépendance externe. 225 tests passent.</p></li>
+      <li data-i="server"><b>Proxmox</b><p>Mon serveur personnel tourne sous Proxmox VE. C’est là que j’essaie, que je casse et que je répare.</p></li>
+      <li data-i="package-01"><b>Docker</b><p>La plateforme de données boursières tourne en conteneurs, avec une base PostgreSQL à part.</p></li>
+      <li data-i="database"><b>PostgreSQL</b><p>Une base alimente la plateforme : cours, comptes des sociétés et provenance des chiffres.</p></li>
+    </ul></div>
+  </div><div class="preuve" data-preuve aria-live="polite"></div></div>
+</div></section>
 
-    <!-- About Section -->
-    <section id="about" class="py-32 relative">
-        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
-            <div class="space-y-6 reveal-left">
-                <h2 class="text-4xl font-bold font-mono">
-                    <span class="text-cyber-cyan">&lt;</span>
-                    PROFIL_SYSADMIN
-                    <span class="text-cyber-cyan">/&gt;</span>
-                </h2>
-                
-                <div class="space-y-4 text-gray-300 leading-relaxed">
-                    <p>
-                        Administrateur Systèmes & Réseaux avec une solide expérience pratique en 
-                        <span class="text-cyber-cyan font-bold">virtualisation</span>, 
-                        <span class="text-cyber-purple font-bold">réseaux</span> et 
-                        <span class="text-cyber-green font-bold">cybersécurité</span>.
-                    </p>
-                    <p>
-                        Spécialisé dans la mise en place, la sécurisation et l'exploitation d'infrastructures IT hybrides 
-                        (on-premise et cloud privé). Habitue aux environnements Linux et Windows Server, à la virtualisation 
-                        avec Proxmox/VMware, aux solutions de sécurité réseau (Fortinet, OPNsense) et à l'automatisation via Docker et LXC.
-                    </p>
-                    <p>
-                        Autonome, rigoureux et orienté résolution de problèmes, avec une forte appétence pour l'innovation 
-                        dans les télécommunications et les projets personnels d'infrastructure IT.
-                    </p>
-                </div>
+<section class="plein-s par" id="parcours"><div class="wrap"><h2>Des réseaux de Lomé aux agents IA</h2><ol>
+  <li><time>2023</time><h3>Maxdos Mobile</h3><p>Technicien réseaux : le Wi-Fi de la zone du Grand Marché</p></li>
+  <li><time>2024</time><h3>IAI-Togo</h3><p>Licence professionnelle, administration des systèmes et réseaux</p></li>
+  <li><time>2024</time><h3>ROOK-IT</h3><p>Technicien systèmes et réseaux : la téléphonie IP d’un centre d’appels</p></li>
+  <li><time>2024 à 2026</time><h3>ST DIGITAL</h3><p>Business Desk Operator, solutions cloud</p></li>
+</ol></div></section>
+</main>
 
-                <div class="grid grid-cols-2 gap-4 pt-6">
-                    <div class="glass p-4 rounded-lg border border-cyber-cyan/20 hover:border-cyber-cyan/60 transition-all group">
-                        <i class="fas fa-server text-2xl text-cyber-cyan mb-2 group-hover:scale-110 transition-transform block"></i>
-                        <div class="font-bold">Virtualisation</div>
-                        <div class="text-xs text-gray-500 mt-1">Proxmox, VMware, Docker, LXC</div>
-                    </div>
-                    <div class="glass p-4 rounded-lg border border-cyber-purple/20 hover:border-cyber-purple/60 transition-all group">
-                        <i class="fas fa-shield-alt text-2xl text-cyber-purple mb-2 group-hover:scale-110 transition-transform block"></i>
-                        <div class="font-bold">Sécurité</div>
-                        <div class="text-xs text-gray-500 mt-1">Fortinet, Wazuh, Segmentation</div>
-                    </div>
-                    <div class="glass p-4 rounded-lg border border-cyber-green/20 hover:border-cyber-green/60 transition-all group">
-                        <i class="fas fa-network-wired text-2xl text-cyber-green mb-2 group-hover:scale-110 transition-transform block"></i>
-                        <div class="font-bold">Réseaux</div>
-                        <div class="text-xs text-gray-500 mt-1">CCNA, VoIP, Load Balancing</div>
-                    </div>
-                    <div class="glass p-4 rounded-lg border border-cyber-orange/20 hover:border-cyber-orange/60 transition-all group">
-                        <i class="fas fa-cloud text-2xl text-cyber-orange mb-2 group-hover:scale-110 transition-transform block"></i>
-                        <div class="font-bold">Cloud Privé</div>
-                        <div class="text-xs text-gray-500 mt-1">Nextcloud, DNS, Supervision</div>
-                    </div>
-                </div>
-            </div>
+<footer class="fin" data-f="omar"><div class="wrap"><h2>Un agent à mettre à l’épreuve ?</h2><div class="acts"><a class="btn" href="mailto:omaralaka@yahoo.com"><svg class="ic" aria-hidden="true"><use href="#envelope-arrow-right"/></svg> omaralaka@yahoo.com</a><a class="btn btn--q" href="https://github.com/Omar-ALAKA"><svg class="ic" aria-hidden="true"><use href="#github"/></svg> GitHub</a></div></div></footer>
 
-            <div class="relative reveal-right">
-                <div class="gradient-border p-1">
-                    <div class="bg-cyber-dark rounded-xl p-8 relative overflow-hidden">
-                        <div class="absolute top-0 right-0 w-32 h-32 bg-cyber-cyan/20 rounded-bl-full"></div>
-                        
-                        <h3 class="text-cyber-cyan font-mono text-lg mb-6 flex items-center">
-                            <span class="w-2 h-2 bg-cyber-cyan rounded-full mr-2 animate-pulse"></span>
-                            Compétences_Systèmes.json
-                        </h3>
-
-                        <div class="space-y-4">
-                            <div class="skill-item">
-                                <div class="flex justify-between mb-1 text-sm font-mono">
-                                    <span>Systèmes & Virtualisation</span>
-                                    <span class="text-cyber-cyan">95%</span>
-                                </div>
-                                <div class="h-2 bg-gray-700 rounded-full overflow-hidden">
-                                    <div class="skill-bar h-full bg-gradient-to-r from-cyber-cyan to-cyber-purple rounded-full" data-width="95%"></div>
-                                </div>
-                                <div class="text-xs text-gray-500 mt-1">Linux, Windows Server, Proxmox, VMware</div>
-                            </div>
-
-                            <div class="skill-item">
-                                <div class="flex justify-between mb-1 text-sm font-mono">
-                                    <span>Réseaux & Télécoms</span>
-                                    <span class="text-cyber-cyan">90%</span>
-                                </div>
-                                <div class="h-2 bg-gray-700 rounded-full overflow-hidden">
-                                    <div class="skill-bar h-full bg-gradient-to-r from-cyber-green to-cyber-cyan rounded-full" data-width="90%"></div>
-                                </div>
-                                <div class="text-xs text-gray-500 mt-1">Routage, VLAN, VoIP, Load Balancing, CCNA</div>
-                            </div>
-
-                            <div class="skill-item">
-                                <div class="flex justify-between mb-1 text-sm font-mono">
-                                    <span>Sécurité & Accès</span>
-                                    <span class="text-cyber-cyan">88%</span>
-                                </div>
-                                <div class="h-2 bg-gray-700 rounded-full overflow-hidden">
-                                    <div class="skill-bar h-full bg-gradient-to-r from-cyber-orange to-cyber-red rounded-full" data-width="88%"></div>
-                                </div>
-                                <div class="text-xs text-gray-500 mt-1">Fortinet, OPNsense, Wazuh SIEM, Tailscale</div>
-                            </div>
-
-                            <div class="skill-item">
-                                <div class="flex justify-between mb-1 text-sm font-mono">
-                                    <span>Cloud & Automation</span>
-                                    <span class="text-cyber-cyan">85%</span>
-                                </div>
-                                <div class="h-2 bg-gray-700 rounded-full overflow-hidden">
-                                    <div class="skill-bar h-full bg-gradient-to-r from-cyber-purple to-cyber-cyan rounded-full" data-width="85%"></div>
-                                </div>
-                                <div class="text-xs text-gray-500 mt-1">Nextcloud, Docker, LXC, SQL, Odoo</div>
-                            </div>
-                        </div>
-
-                        <div class="mt-6 pt-6 border-t border-gray-700 font-mono text-xs text-gray-500">
-                            <div class="flex items-center gap-2 mb-2">
-                                <i class="fas fa-check-circle text-cyber-green"></i>
-                                <span>Fortinet Certified Associate</span>
-                            </div>
-                            <div class="flex items-center gap-2 mb-2">
-                                <i class="fas fa-check-circle text-cyber-green"></i>
-                                <span>Cisco CCNA Routing & Switching</span>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <i class="fas fa-check-circle text-cyber-green"></i>
-                                <span>Kaspersky EDR Specialist</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Detailed Skills -->
-    <section id="skills" class="py-20 bg-cyber-panel/30 border-y border-cyber-cyan/10">
-        <div class="max-w-7xl mx-auto px-6">
-            <h2 class="text-3xl font-bold font-mono text-center mb-12">
-                <span class="text-cyber-purple">[</span>
-                STACK_TECHNIQUE
-                <span class="text-cyber-purple">]</span>
-            </h2>
-            
-            <div class="grid md:grid-cols-3 gap-8">
-                <div class="glass p-6 rounded-xl border-l-4 border-cyber-cyan reveal-up">
-                    <h3 class="text-xl font-bold text-cyber-cyan mb-4 flex items-center">
-                        <i class="fas fa-server mr-3"></i>Systèmes & Virtualisation
-                    </h3>
-                    <ul class="space-y-2 text-gray-400 text-sm">
-                        <li><i class="fas fa-angle-right text-cyber-cyan mr-2"></i>Linux (Debian/Ubuntu)</li>
-                        <li><i class="fas fa-angle-right text-cyber-cyan mr-2"></i>Windows Server</li>
-                        <li><i class="fas fa-angle-right text-cyber-cyan mr-2"></i>Proxmox VE</li>
-                        <li><i class="fas fa-angle-right text-cyber-cyan mr-2"></i>VMware ESXi</li>
-                        <li><i class="fas fa-angle-right text-cyber-cyan mr-2"></i>Docker & LXC</li>
-                        <li><i class="fas fa-angle-right text-cyber-cyan mr-2"></i>HA, Snapshots, Backups</li>
-                    </ul>
-                </div>
-
-                <div class="glass p-6 rounded-xl border-l-4 border-cyber-green reveal-up" style="transition-delay: 0.1s">
-                    <h3 class="text-xl font-bold text-cyber-green mb-4 flex items-center">
-                        <i class="fas fa-network-wired mr-3"></i>Réseaux & Télécoms
-                    </h3>
-                    <ul class="space-y-2 text-gray-400 text-sm">
-                        <li><i class="fas fa-angle-right text-cyber-green mr-2"></i>Routage & Commutation</li>
-                        <li><i class="fas fa-angle-right text-cyber-green mr-2"></i>VLAN & Segmentation</li>
-                        <li><i class="fas fa-angle-right text-cyber-green mr-2"></i>Load Balancing</li>
-                        <li><i class="fas fa-angle-right text-cyber-green mr-2"></i>VoIP (Asterisk)</li>
-                        <li><i class="fas fa-angle-right text-cyber-green mr-2"></i>CCNA Certified</li>
-                        <li><i class="fas fa-angle-right text-cyber-green mr-2"></i>WiFi Optimization</li>
-                    </ul>
-                </div>
-
-                <div class="glass p-6 rounded-xl border-l-4 border-cyber-red reveal-up" style="transition-delay: 0.2s">
-                    <h3 class="text-xl font-bold text-cyber-red mb-4 flex items-center">
-                        <i class="fas fa-shield-alt mr-3"></i>Sécurité & Accès
-                    </h3>
-                    <ul class="space-y-2 text-gray-400 text-sm">
-                        <li><i class="fas fa-angle-right text-cyber-red mr-2"></i>Fortinet Firewall</li>
-                        <li><i class="fas fa-angle-right text-cyber-red mr-2"></i>OPNsense</li>
-                        <li><i class="fas fa-angle-right text-cyber-red mr-2"></i>Wazuh SIEM</li>
-                        <li><i class="fas fa-angle-right text-cyber-red mr-2"></i>Tailscale VPN</li>
-                        <li><i class="fas fa-angle-right text-cyber-red mr-2"></i>Sécurisation des accès</li>
-                        <li><i class="fas fa-angle-right text-cyber-red mr-2"></i>Segmentation réseau</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="py-32 relative overflow-hidden">
-        <div class="absolute inset-0 bg-cyber-cyan/5 clip-path-slant"></div>
-        
-        <div class="max-w-7xl mx-auto px-6 relative z-10">
-            <div class="text-center mb-16 reveal-up">
-                <h2 class="text-4xl font-bold font-mono mb-4">
-                    <span class="text-cyber-purple">&lt;</span>
-                    INFRASTRUCTURES_DEPLOYÉES
-                    <span class="text-cyber-purple">/&gt;</span>
-                </h2>
-                <p class="text-gray-400 max-w-2xl mx-auto">
-                    Architectures réelles déployées, du HomeLab personnel aux solutions enterprise pour clients.
-                </p>
-            </div>
-
-            <div class="grid md:grid-cols-3 gap-8">
-                <!-- Project 1 -->
-                <div class="tilt-card group relative h-96 cursor-pointer reveal-up" style="transition-delay: 0.1s">
-                    <div class="absolute inset-0 bg-gradient-to-br from-cyber-cyan/20 to-cyber-purple/20 rounded-2xl transform rotate-3 group-hover:rotate-6 transition-transform"></div>
-                    <div class="relative h-full glass rounded-2xl border border-cyber-cyan/30 p-6 hover:border-cyber-cyan transition-all duration-300 hover-glow overflow-hidden">
-                        <div class="absolute top-0 right-0 p-4 opacity-20 group-hover:opacity-40 transition-opacity">
-                            <i class="fas fa-server text-6xl text-cyber-cyan"></i>
-                        </div>
-                        
-                        <div class="h-full flex flex-col justify-between relative z-10">
-                            <div>
-                                <div class="flex items-center gap-2 mb-4">
-                                    <span class="px-3 py-1 bg-cyber-cyan/20 text-cyber-cyan text-xs rounded-full font-mono border border-cyber-cyan/30">HOMELAB</span>
-                                    <span class="w-2 h-2 bg-cyber-green rounded-full animate-pulse"></span>
-                                </div>
-                                <h3 class="text-2xl font-bold mb-2 group-hover:text-cyber-cyan transition-colors">Infrastructure Proxmox</h3>
-                                <p class="text-gray-400 text-sm leading-relaxed">
-                                    Serveur virtualisé complet : OPNsense (firewall), Wazuh SIEM (supervision sécurité), 
-                                    Nextcloud (cloud privé), Paperless NGX, Tailscale VPN. Gestion des ressources, HA, snapshots.
-                                </p>
-                            </div>
-                            
-                            <div class="space-y-4">
-                                <div class="flex flex-wrap gap-2">
-                                    <span class="text-xs font-mono text-cyber-cyan border border-cyber-cyan/30 px-2 py-1 rounded">Proxmox</span>
-                                    <span class="text-xs font-mono text-cyber-purple border border-cyber-purple/30 px-2 py-1 rounded">Docker</span>
-                                    <span class="text-xs font-mono text-cyber-green border border-cyber-green/30 px-2 py-1 rounded">LXC</span>
-                                    <span class="text-xs font-mono text-cyber-red border border-cyber-red/30 px-2 py-1 rounded">Wazuh</span>
-                                </div>
-                                <button class="w-full py-3 bg-cyber-cyan/10 text-cyber-cyan rounded-lg font-mono text-sm hover:bg-cyber-cyan hover:text-cyber-dark transition-all group-hover:translate-y-[-2px]">
-                                    <i class="fas fa-terminal mr-2"></i>Voir_Architecture.sh
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 2 -->
-                <div class="tilt-card group relative h-96 cursor-pointer reveal-up" style="transition-delay: 0.2s">
-                    <div class="absolute inset-0 bg-gradient-to-br from-cyber-orange/20 to-cyber-red/20 rounded-2xl transform -rotate-2 group-hover:-rotate-4 transition-transform"></div>
-                    <div class="relative h-full glass rounded-2xl border border-cyber-orange/30 p-6 hover:border-cyber-orange transition-all duration-300 hover-glow overflow-hidden">
-                        <div class="absolute top-0 right-0 p-4 opacity-20 group-hover:opacity-40 transition-opacity">
-                            <i class="fas fa-phone-volume text-6xl text-cyber-orange"></i>
-                        </div>
-                        
-                        <div class="h-full flex flex-col justify-between relative z-10">
-                            <div>
-                                <div class="flex items-center gap-2 mb-4">
-                                    <span class="px-3 py-1 bg-cyber-orange/20 text-cyber-orange text-xs rounded-full font-mono border border-cyber-orange/30">VOIP</span>
-                                    <span class="w-2 h-2 bg-cyber-green rounded-full animate-pulse"></span>
-                                </div>
-                                <h3 class="text-2xl font-bold mb-2 group-hover:text-cyber-orange transition-colors">Centre d'Appels T.A.S</h3>
-                                <p class="text-gray-400 text-sm leading-relaxed">
-                                    Déploiement infrastructure VoIP complète pour Togo Assistance Service : 
-                                    configuration Asterisk/FreePBX, softphones, QoS réseau, intégration telecom.
-                                </p>
-                            </div>
-                            
-                            <div class="space-y-4">
-                                <div class="flex flex-wrap gap-2">
-                                    <span class="text-xs font-mono text-cyber-orange border border-cyber-orange/30 px-2 py-1 rounded">VoIP</span>
-                                    <span class="text-xs font-mono text-cyber-red border border-cyber-red/30 px-2 py-1 rounded">Asterisk</span>
-                                    <span class="text-xs font-mono text-cyber-cyan border border-cyber-cyan/30 px-2 py-1 rounded">QoS</span>
-                                    <span class="text-xs font-mono text-cyber-green border border-cyber-green/30 px-2 py-1 rounded">Réseau</span>
-                                </div>
-                                <button class="w-full py-3 bg-cyber-orange/10 text-cyber-orange rounded-lg font-mono text-sm hover:bg-cyber-orange hover:text-cyber-dark transition-all">
-                                    <i class="fas fa-network-wired mr-2"></i>voir_Details
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 3 -->
-                <div class="tilt-card group relative h-96 cursor-pointer reveal-up" style="transition-delay: 0.3s">
-                    <div class="absolute inset-0 bg-gradient-to-br from-cyber-green/20 to-cyber-cyan/20 rounded-2xl transform rotate-1 group-hover:rotate-2 transition-transform"></div>
-                    <div class="relative h-full glass rounded-2xl border border-cyber-green/30 p-6 hover:border-cyber-green transition-all duration-300 hover-glow overflow-hidden">
-                        <div class="absolute top-0 right-0 p-4 opacity-20 group-hover:opacity-40 transition-opacity">
-                            <i class="fas fa-wifi text-6xl text-cyber-green"></i>
-                        </div>
-                        
-                        <div class="h-full flex flex-col justify-between relative z-10">
-                            <div>
-                                <div class="flex items-center gap-2 mb-4">
-                                    <span class="px-3 py-1 bg-cyber-green/20 text-cyber-green text-xs rounded-full font-mono border border-cyber-green/30">NETWORK</span>
-                                    <span class="w-2 h-2 bg-cyber-green rounded-full animate-pulse"></span>
-                                </div>
-                                <h3 class="text-2xl font-bold mb-2 group-hover:text-cyber-green transition-colors">Optimisation WiFi Enterprise</h3>
-                                <p class="text-gray-400 text-sm leading-relaxed">
-                                    Mise en place de load balancing et optimisation du réseau WiFi zone du Grand Marché de Lomé. 
-                                    Monitoring du trafic, gestion des points d'accès pour Maxdos Mobile.
-                                </p>
-                            </div>
-                            
-                            <div class="space-y-4">
-                                <div class="flex flex-wrap gap-2">
-                                    <span class="text-xs font-mono text-cyber-green border border-cyber-green/30 px-2 py-1 rounded">LoadBalance</span>
-                                    <span class="text-xs font-mono text-cyber-cyan border border-cyber-cyan/30 px-2 py-1 rounded">WiFi</span>
-                                    <span class="text-xs font-mono text-cyber-purple border border-cyber-purple/30 px-2 py-1 rounded">Monitoring</span>
-                                    <span class="text-xs font-mono text-cyber-orange border border-cyber-orange/30 px-2 py-1 rounded">CCNA</span>
-                                </div>
-                                <button class="w-full py-3 bg-cyber-green/10 text-cyber-green rounded-lg font-mono text-sm hover:bg-cyber-green hover:text-cyber-dark transition-all">
-                                    <i class="fas fa-chart-line mr-2"></i>Performance
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Architecture Image -->
-            <div class="mt-16 reveal-up">
-                <div class="glass rounded-2xl p-2 border border-cyber-cyan/30 neon-border">
-                    <img src="homelab_omar_updated.png" alt="Architecture HomeLab Proxmox" class="w-full rounded-xl opacity-90 hover:opacity-100 transition-opacity">
-                    <div class="p-4 text-center font-mono text-sm text-gray-500">
-                        <i class="fas fa-sitemap text-cyber-cyan mr-2"></i>
-                        Architecture détaillée du HomeLab • Proxmox VE • Haute disponibilité
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Experience Timeline -->
-    <section id="experience" class="py-32 relative">
-        <div class="max-w-5xl mx-auto px-6">
-            <div class="text-center mb-16 reveal-up">
-                <h2 class="text-4xl font-bold font-mono mb-4">
-                    <span class="text-cyber-green">&lt;</span>
-                    EXPÉRIENCE_PROFESSIONNELLE
-                    <span class="text-cyber-green">/&gt;</span>
-                </h2>
-            </div>
-
-            <div class="relative">
-                <!-- Vertical Line -->
-                <div class="absolute left-1/2 transform -translate-x-1/2 h-full w-0.5 bg-gradient-to-b from-cyber-cyan via-cyber-purple to-cyber-green"></div>
-
-                <!-- Timeline items -->
-                <div class="space-y-12">
-                    <!-- Item 1 - ST DIGITAL -->
-                    <div class="relative flex items-center justify-between reveal-up">
-                        <div class="w-5/12 text-right pr-8">
-                            <div class="glass p-6 rounded-xl border border-cyber-cyan/30 hover:border-cyber-cyan transition-all hover:translate-x-2 duration-300">
-                                <div class="text-cyber-cyan font-mono text-sm mb-1">Janvier 2025 - Novembre 2026</div>
-                                <h3 class="text-xl font-bold text-white mb-2">Administrateur Systèmes & Réseaux</h3>
-                                <div class="text-cyber-purple font-bold mb-3">ST DIGITAL • Lomé, TG</div>
-                                <p class="text-gray-400 text-sm leading-relaxed">
-                                    Administration et support d'environnements systèmes et réseaux. 
-                                    Gestion d'infrastructures virtualisées et cloud. Sécurisation des accès et services IT. 
-                                    Coordination entre équipes techniques et partenaires.
-                                </p>
-                                <div class="flex gap-2 justify-end mt-3 flex-wrap">
-                                    <span class="px-2 py-1 bg-cyber-cyan/10 text-cyber-cyan text-xs rounded font-mono">Proxmox</span>
-                                    <span class="px-2 py-1 bg-cyber-cyan/10 text-cyber-cyan text-xs rounded font-mono">Fortinet</span>
-                                    <span class="px-2 py-1 bg-cyber-cyan/10 text-cyber-cyan text-xs rounded font-mono">Cloud</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-cyber-dark border-2 border-cyber-cyan rounded-full z-10 shadow-[0_0_10px_#00d4ff]"></div>
-                        <div class="w-5/12"></div>
-                    </div>
-
-                    <!-- Item 2 - ROOK-IT -->
-                    <div class="relative flex items-center justify-between reveal-up">
-                        <div class="w-5/12"></div>
-                        <div class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-cyber-dark border-2 border-cyber-orange rounded-full z-10 shadow-[0_0_10px_#ffa502]"></div>
-                        <div class="w-5/12 pl-8">
-                            <div class="glass p-6 rounded-xl border border-cyber-orange/30 hover:border-cyber-orange transition-all hover:-translate-x-2 duration-300">
-                                <div class="text-cyber-orange font-mono text-sm mb-1">Mai 2024 - Août 2024 (3 mois)</div>
-                                <h3 class="text-xl font-bold text-white mb-2">Technicien Systèmes & Réseaux</h3>
-                                <div class="text-cyber-green font-bold mb-3">ROOK-IT • Lomé, TG</div>
-                                <p class="text-gray-400 text-sm leading-relaxed">
-                                    Déploiement d'une infrastructure VoIP pour centre d'appel (T.A.S). 
-                                    Configuration et intégration de solutions télécoms. 
-                                    Support technique auprès de clients professionnels.
-                                </p>
-                                <div class="flex gap-2 mt-3 flex-wrap">
-                                    <span class="px-2 py-1 bg-cyber-orange/10 text-cyber-orange text-xs rounded font-mono">VoIP</span>
-                                    <span class="px-2 py-1 bg-cyber-orange/10 text-cyber-orange text-xs rounded font-mono">Réseau</span>
-                                    <span class="px-2 py-1 bg-cyber-orange/10 text-cyber-orange text-xs rounded font-mono">Support</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Item 3 - Maxdos Mobile -->
-                    <div class="relative flex items-center justify-between reveal-up">
-                        <div class="w-5/12 text-right pr-8">
-                            <div class="glass p-6 rounded-xl border border-cyber-green/30 hover:border-cyber-green transition-all hover:translate-x-2 duration-300">
-                                <div class="text-cyber-green font-mono text-sm mb-1">Juin 2023 - Août 2023 (2 mois)</div>
-                                <h3 class="text-xl font-bold text-white mb-2">Technicien Réseaux</h3>
-                                <div class="text-cyber-cyan font-bold mb-3">Maxdos Mobile • Lomé, TG</div>
-                                <p class="text-gray-400 text-sm leading-relaxed">
-                                    Optimisation réseau : mise en place de load balancing pour le réseau WiFi 
-                                    zone du Grand Marché. Maintenance et dépannage des infrastructures telecoms. 
-                                    Monitoring et analyse de performance.
-                                </p>
-                                <div class="flex gap-2 justify-end mt-3 flex-wrap">
-                                    <span class="px-2 py-1 bg-cyber-green/10 text-cyber-green text-xs rounded font-mono">WiFi</span>
-                                    <span class="px-2 py-1 bg-cyber-green/10 text-cyber-green text-xs rounded font-mono">Load Balance</span>
-                                    <span class="px-2 py-1 bg-cyber-green/10 text-cyber-green text-xs rounded font-mono">Monitoring</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-cyber-dark border-2 border-cyber-green rounded-full z-10 shadow-[0_0_10px_#00ff88]"></div>
-                        <div class="w-5/12"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="py-32 relative overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-t from-cyber-panel to-transparent"></div>
-        
-        <div class="max-w-4xl mx-auto px-6 relative z-10">
-            <div class="glass-strong rounded-3xl p-8 md:p-12 border border-cyber-cyan/30 neon-border text-center reveal-up">
-                <h2 class="text-4xl font-bold font-mono mb-6">
-                    <span class="text-cyber-cyan">[</span>
-                    CONTACT_TERMINAL
-                    <span class="text-cyber-cyan">]</span>
-                </h2>
-                
-                <p class="text-gray-400 mb-12 max-w-xl mx-auto">
-                    Pour échanger sur les systèmes, les réseaux et la sécurité.
-                </p>
-
-                <div class="grid md:grid-cols-2 gap-6 mb-12">
-                    <a href="mailto:omaralaka@yahoo.com" class="group p-6 rounded-xl bg-cyber-dark border border-cyber-cyan/20 hover:border-cyber-cyan transition-all hover:-translate-y-2">
-                        <i class="fas fa-envelope text-3xl text-cyber-cyan mb-4 group-hover:scale-110 transition-transform block"></i>
-                        <div class="font-mono text-sm text-gray-400">Email</div>
-                        <div class="font-bold text-cyber-cyan text-sm">omaralaka@yahoo.com</div>
-                    </a>
-                    
-                    <a href="#" class="group p-6 rounded-xl bg-cyber-dark border border-cyber-purple/20 hover:border-cyber-purple transition-all hover:-translate-y-2">
-                        <i class="fab fa-linkedin text-3xl text-cyber-purple mb-4 group-hover:scale-110 transition-transform block"></i>
-                        <div class="font-mono text-sm text-gray-400">LinkedIn</div>
-                        <div class="font-bold text-cyber-purple">@omar-alaka</div>
-                    </a>
-                </div>
-
-                <div class="flex flex-col md:flex-row gap-4 justify-center items-center text-sm text-gray-500 font-mono">
-                    <span class="flex items-center gap-2">
-                        <i class="fas fa-map-marker-alt text-cyber-cyan"></i> Lomé, Togo
-                    </span>
-                    <span class="hidden md:inline text-cyber-cyan">•</span>
-                    <span class="flex items-center gap-2">
-                        <i class="fas fa-car text-cyber-cyan"></i> Permis B (Véhiculé)
-                    </span>
-                    <span class="hidden md:inline text-cyber-cyan">•</span>
-                    <span class="flex items-center gap-2">
-                        <i class="fas fa-language text-cyber-cyan"></i> Français / Anglais
-                    </span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer class="border-t border-gray-800 py-8 text-center text-gray-600 font-mono text-sm">
-        <p>&copy; 2025 Omar ALAKA | <span class="text-cyber-cyan">Administrateur Systèmes & Réseaux</span></p>
-        <p class="mt-2 text-xs">Fortinet • CCNA • Proxmox • Linux • Sécurité</p>
-    </footer>
-
-    <script>
-        // Typing Effect
-        const phrases = ["Virtualisation", "Cybersécurité", "Réseaux & Télécoms", "Cloud Infrastructure"];
-        let phraseIndex = 0;
-        let charIndex = 0;
-        let isDeleting = false;
-        const typingElement = document.getElementById('typing-text');
-
-        function type() {
-            const currentPhrase = phrases[phraseIndex];
-            
-            if (isDeleting) {
-                typingElement.textContent = currentPhrase.substring(0, charIndex - 1);
-                charIndex--;
-            } else {
-                typingElement.textContent = currentPhrase.substring(0, charIndex + 1);
-                charIndex++;
-            }
-
-            if (!isDeleting && charIndex === currentPhrase.length) {
-                isDeleting = true;
-                setTimeout(type, 2000);
-            } else if (isDeleting && charIndex === 0) {
-                isDeleting = false;
-                phraseIndex = (phraseIndex + 1) % phrases.length;
-                setTimeout(type, 500);
-            } else {
-                setTimeout(type, isDeleting ? 50 : 100);
-            }
-        }
-        type();
-
-        // GSAP Animations
-        gsap.registerPlugin(ScrollTrigger);
-
-        gsap.utils.toArray('.reveal-up').forEach(element => {
-            gsap.fromTo(element, 
-                { y: 50, opacity: 0 },
-                {
-                    y: 0,
-                    opacity: 1,
-                    duration: 0.8,
-                    ease: "power3.out",
-                    scrollTrigger: {
-                        trigger: element,
-                        start: "top 85%",
-                        toggleActions: "play none none reverse"
-                    }
-                }
-            );
-        });
-
-        gsap.utils.toArray('.reveal-left').forEach(element => {
-            gsap.fromTo(element,
-                { x: -50, opacity: 0 },
-                {
-                    x: 0,
-                    opacity: 1,
-                    duration: 0.8,
-                    ease: "power3.out",
-                    scrollTrigger: {
-                        trigger: element,
-                        start: "top 85%"
-                    }
-                }
-            );
-        });
-
-        gsap.utils.toArray('.reveal-right').forEach(element => {
-            gsap.fromTo(element,
-                { x: 50, opacity: 0 },
-                {
-                    x: 0,
-                    opacity: 1,
-                    duration: 0.8,
-                    ease: "power3.out",
-                    scrollTrigger: {
-                        trigger: element,
-                        start: "top 85%"
-                    }
-                }
-            );
-        });
-
-        gsap.utils.toArray('.skill-bar').forEach(bar => {
-            const width = bar.getAttribute('data-width');
-            gsap.to(bar, {
-                width: width,
-                duration: 1.5,
-                ease: "power2.out",
-                scrollTrigger: {
-                    trigger: bar,
-                    start: "top 90%"
-                }
-            });
-        });
-
-        gsap.utils.toArray('.counter').forEach(counter => {
-            const target = parseInt(counter.getAttribute('data-target'));
-            gsap.to(counter, {
-                innerHTML: target,
-                duration: 2,
-                snap: { innerHTML: 1 },
-                scrollTrigger: {
-                    trigger: counter,
-                    start: "top 85%"
-                }
-            });
-        });
-
-        document.querySelectorAll('.tilt-card').forEach(card => {
-            card.addEventListener('mousemove', (e) => {
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                
-                const centerX = rect.width / 2;
-                const centerY = rect.height / 2;
-                
-                const rotateX = (y - centerY) / 10;
-                const rotateY = (centerX - x) / 10;
-                
-                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
-            });
-            
-            card.addEventListener('mouseleave', () => {
-                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)';
-            });
-        });
-
-        // Particle Network Animation
-        const canvas = document.getElementById('particles');
-        const ctx = canvas.getContext('2d');
-        
-        let width, height;
-        let particles = [];
-        
-        function resize() {
-            width = canvas.width = window.innerWidth;
-            height = canvas.height = window.innerHeight;
-        }
-        
-        window.addEventListener('resize', resize);
-        resize();
-        
-        class Particle {
-            constructor() {
-                this.x = Math.random() * width;
-                this.y = Math.random() * height;
-                this.vx = (Math.random() - 0.5) * 0.5;
-                this.vy = (Math.random() - 0.5) * 0.5;
-                this.size = Math.random() * 2;
-            }
-            
-            update() {
-                this.x += this.vx;
-                this.y += this.vy;
-                
-                if (this.x < 0 || this.x > width) this.vx *= -1;
-                if (this.y < 0 || this.y > height) this.vy *= -1;
-            }
-            
-            draw() {
-                ctx.fillStyle = 'rgba(0, 212, 255, 0.5)';
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fill();
-            }
-        }
-        
-        for (let i = 0; i < 50; i++) {
-            particles.push(new Particle());
-        }
-        
-        function animate() {
-            ctx.clearRect(0, 0, width, height);
-            
-            particles.forEach(particle => {
-                particle.update();
-                particle.draw();
-            });
-            
-            particles.forEach((p1, i) => {
-                particles.slice(i + 1).forEach(p2 => {
-                    const dx = p1.x - p2.x;
-                    const dy = p1.y - p2.y;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
-                    
-                    if (dist < 150) {
-                        ctx.strokeStyle = `rgba(0, 212, 255, ${0.2 * (1 - dist / 150)})`;
-                        ctx.lineWidth = 1;
-                        ctx.beginPath();
-                        ctx.moveTo(p1.x, p1.y);
-                        ctx.lineTo(p2.x, p2.y);
-                        ctx.stroke();
-                    }
-                });
-            });
-            
-            requestAnimationFrame(animate);
-        }
-        animate();
-
-        window.addEventListener('scroll', () => {
-            const navbar = document.getElementById('navbar');
-            if (window.scrollY > 50) {
-                navbar.classList.add('glass-strong');
-            } else {
-                navbar.classList.remove('glass-strong');
-            }
-        });
-    </script>
+<dialog data-dlg aria-label="Console"><div class="cons"><output data-out></output><form data-frm><label for="cmd">&gt;</label><input id="cmd" autocomplete="off" spellcheck="false" aria-label="Commande"></form></div></dialog>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" integrity="sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc" crossorigin="anonymous"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" integrity="sha384-P8VzCVnT9NBUkMrpcIZrJbA7EBjJvh/fJS6PmP+4nLIM284DtsImIv8D0fFjIkeh" crossorigin="anonymous"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js" integrity="sha384-xb96EMJeax+NLXMC88ZBa1xAeAW+kn+horHh/zFlbMLG2UPWhMJJSlv7fi57hS+Q" crossorigin="anonymous"></script>
+<script defer src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" integrity="sha384-B2WBjDzEjJpYvhmi2UyEn7rektqkf5suS6sNoyyrf0EBAwBHdkiXxIlU0V5Ru2ed" crossorigin="anonymous"></script>
+<script defer src="scene.js?v=563286be"></script>
+<script defer src="app.js?v=88a08e8b"></script>
 </body>
 </html>
